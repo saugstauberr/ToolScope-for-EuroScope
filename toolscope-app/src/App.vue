@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import { ref } from "vue";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { getVersion } from "@tauri-apps/api/app";
+import { onMounted, ref } from "vue";
 
+const version = ref("");
 const appWindow = getCurrentWindow();
 
+onMounted(async () => {
+  version.value = await getVersion();
+});
 
 async function minimizeWindow() {
     await appWindow.minimize();
@@ -33,6 +38,16 @@ async function closeWindow() {
     <main class="content">
       <RouterView />
     </main>
+    <footer>
+      <div class="info" tabindex="0" :aria-label="`ToolScope v${version}`">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="11" x2="12" y2="17" />
+      <circle cx="12" cy="7.5" r="0.5" fill="currentColor" />
+    </svg>
+    <span class="tooltip">ToolScope v{{ version }}</span>
+  </div>
+    </footer>
   </div>
 </template>
 
@@ -122,5 +137,47 @@ async function closeWindow() {
 .box .close:hover:after,
 .box .close:hover:before {
     border-color: #FFFFFF;
+}
+
+footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 8px;
+}
+
+.info {
+  position: relative;
+  display: flex;
+  color: #888;
+  cursor: default;
+  outline: none;
+  transition: color 0.2s ease;
+  
+}
+
+.info:hover,
+.info:focus-visible {
+  color: var(--primary-color-light);
+  transition: color 0.2s ease;
+}
+
+.tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  background: var(--bg-elevated, #2a2a2a);
+  color: var(--text, #e6e6e6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.info:hover .tooltip,
+.info:focus-visible .tooltip {
+  opacity: 1;
 }
 </style>

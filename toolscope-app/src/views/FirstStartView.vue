@@ -1,14 +1,20 @@
+
 <script setup lang="ts">
+import { invoke } from "@tauri-apps/api/core";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { ref } from "vue";
-import { getCurrentWindow } from "@tauri-apps/api/window";
 
-const appWindow = getCurrentWindow();
-
+var message = ref("");
 
 async function startLogin() {
-    
+  try {
+    const url = await invoke<string>("build_login_url"); // TODO: Generate new SECRET before release
+    message.value = "Browser will open for login. Please complete the login process in the browser.";
+    await openUrl(url);
+  } catch (e) {
+    message.value = "Error: " + e;
+  }
 }
-
 </script>
 
 
@@ -17,10 +23,10 @@ async function startLogin() {
 <div class="first-start">
   <img src="../assets/icon.png" alt="ToolScope Icon" width="100" height="100"/>
   <h1>Welcome to ToolScope!</h1>
-  <h3>It seems like this is your first time running the application.</h3>
-    <p>Before you can use ToolScope, you need to configure the application and login with your VATSIM/Navigraph credentials.</p>
-    <p class="note">Note: You don't need a paid Navigraph subscription to use ToolScope.</p>
+    <p><b>It seems like this is your first time running the application.</b> <br>Before you can use ToolScope, you need to configure the application and login with your VATSIM/Navigraph credentials.</p>
+    <p class="note">{{ message }}</p>
     <a @click="startLogin" class="button-primary">Login via VATSIM/Navigraph</a>
+    <p class="underline">Note: You don't need a paid Navigraph subscription to use ToolScope.</p>
 </div>
 </template>
 
@@ -37,5 +43,10 @@ async function startLogin() {
 .note {
   font-style: italic;
   color: #888;
+}
+
+.underline {
+  font-size: 0.8rem;
+  color: #555;
 }
 </style>
