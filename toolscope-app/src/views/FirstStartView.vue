@@ -2,14 +2,17 @@
 import { startLogin as beginLogin, listenForCallback } from "../auth";
 import { onMounted, onUnmounted, ref } from "vue";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { useRouter } from "vue-router";
 
+const router = useRouter();
 const message = ref("");
 let unlisten: (() => void) | undefined;
 
 onMounted(async () => {
-  unlisten = await listenForCallback(
+  unlisten = await listenForCallback( // TODO: Check for refresh token, if present and valid, skip login and go to HomeView
     (code, _verifier) => {
       message.value = code;
+      router.push('/HomeView');
     },
     (err) => {
       message.value = "Error: " + err;
