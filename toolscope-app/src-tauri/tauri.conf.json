@@ -10,12 +10,13 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "withGlobalTauri": true,
     "windows": [
       {
         "title": "toolscope-app",
         "width": 800,
         "height": 600,
+        "minWidth": 600,
+        "minHeight": 400,
         "decorations": false
       }
     ],

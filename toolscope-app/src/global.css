@@ -1,0 +1,74 @@
+/* Variables */
+:root {
+    --primary-color: #FFAB00;
+    --primary-color-dark: #db9200;
+    --primary-color-light: #ffbb33;
+    --secondary-color: #FFAB00;
+    --background-color: #161616;
+    --text-color: #cfcfcf;
+    --font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+}
+
+/* Global Styles */
+
+html,
+body,
+#app {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+:root {
+    font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+
+h3 {
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+.button-primary {
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    border: 2px solid transparent;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    background:
+        linear-gradient(var(--primary-color), var(--primary-color)) padding-box,
+        linear-gradient(135deg, var(--primary-color-light), var(--primary-color-dark)) border-box;
+    transition: all 0.3s ease;
+    height: 1.4rem;
+
+    &:hover {
+        filter: brightness(1.15);
+    }
+
+    &:active {
+        transform: scale(0.98);
+        transition: all 0.3s ease;
+    }
+}
