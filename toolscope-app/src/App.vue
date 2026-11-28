@@ -56,12 +56,15 @@ async function closeWindow() {
   display: flex;
   flex-direction: column;
   height: 100%;
+  gap: 0.5rem;
 }
 
 .content {
   flex: 1;
   overflow: auto;
-  margin: 1rem 1rem;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  margin: 0rem 0.5rem;
 }
 
 .titlebar {
@@ -142,7 +145,7 @@ async function closeWindow() {
 footer {
   display: flex;
   justify-content: flex-end;
-  padding: 4px 8px;
+  padding: 0.5rem;
 }
 
 .info {

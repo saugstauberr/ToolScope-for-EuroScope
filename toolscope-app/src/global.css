@@ -3,7 +3,9 @@
     --primary-color: #FFAB00;
     --primary-color-dark: #db9200;
     --primary-color-light: #ffbb33;
-    --secondary-color: #FFAB00;
+    --secondary-color: #474747;
+    --secondary-color-dark: #3a3a3a;
+    --secondary-color-light: #5a5a5a;
     --background-color: #161616;
     --text-color: #cfcfcf;
     --font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
@@ -49,7 +51,11 @@ h3 {
     margin-bottom: 0.5rem;
 }
 
-.button-primary {
+div {
+    gap: 1rem;
+}
+
+.button {
     color: #ffffff;
     font-weight: 600;
     text-transform: uppercase;
@@ -58,11 +64,22 @@ h3 {
     border-radius: 4px;
     padding: 0.5rem 1rem;
     cursor: pointer;
-    background:
-        linear-gradient(var(--primary-color), var(--primary-color)) padding-box,
-        linear-gradient(135deg, var(--primary-color-light), var(--primary-color-dark)) border-box;
     transition: all 0.3s ease;
     height: 1.4rem;
+
+    &.primary {
+        color: #fff;
+        background:
+            linear-gradient(var(--primary-color), var(--primary-color)) padding-box,
+            linear-gradient(135deg, var(--primary-color-light), var(--primary-color-dark)) border-box;
+    }
+
+    &.secondary {
+        color: #fff;
+        background:
+            linear-gradient(var(--secondary-color), var(--secondary-color)) padding-box,
+            linear-gradient(135deg, var(--secondary-color-light), var(--secondary-color-dark)) border-box;
+    }
 
     &:hover {
         filter: brightness(1.15);

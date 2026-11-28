@@ -25,7 +25,10 @@ async function startLogin() {
   <h1>Welcome to ToolScope!</h1>
     <p><b>It seems like this is your first time running the application.</b> <br>Before you can use ToolScope, you need to configure the application and login with your VATSIM/Navigraph credentials.</p>
     <p class="note">{{ message }}</p>
-    <a @click="startLogin" class="button-primary">Login via VATSIM/Navigraph</a>
+    <div class="buttons">
+      <a @click="startLogin" class="button primary">Login via VATSIM/Navigraph</a>
+      <a @click="startLogin" class="button secondary">Get help</a>
+    </div>
     <p class="underline">Note: You don't need a paid Navigraph subscription to use ToolScope.</p>
 </div>
 </template>
@@ -43,6 +46,10 @@ async function startLogin() {
 .note {
   font-style: italic;
   color: #888;
+}
+
+.buttons {
+  display: flex;
 }
 
 .underline {
