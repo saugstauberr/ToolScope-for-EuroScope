@@ -1,6 +1,6 @@
 import { randomBytes, createHash, createHmac } from 'crypto'
 import {shell, app} from 'electron'
-import { saveToken } from './token';
+import { getStoredToken, saveToken } from './token';
 import { sendToFrontend } from '../ipc';
 
 interface LoginResult {
@@ -39,7 +39,19 @@ export function generateOAuthCredentials() {
  * @returns Login successful or error message
  */
 export async function startLogin() {
-    const secret = import.meta.env.MAIN_VITE_AERONAV_SECRET;
+
+    // First check if we have a valid token already stored, if so, we can skip the login process
+    const tokenData = await getStoredToken();
+
+    if (!tokenData || Date.now() >= tokenData.expires_at) {
+      getCodeAwaitCallback();
+    }
+
+   
+}
+
+async function getCodeAwaitCallback() {
+   const secret = import.meta.env.MAIN_VITE_AERONAV_SECRET;
     const appName = 'ToolScope';
     const appKeyNumber = '1';
     const appVersion = '1.0.0';
@@ -112,7 +124,7 @@ export async function handleDeepLink(url: string) {
 
 
     // If everything is okay, we can now exchange the code for an access token
-    await getTokens(code, pendingLogin.code_verifier);
+    await getAndSaveTokens(code, pendingLogin.code_verifier);
     pendingLogin = null
 
   } catch (error) {
@@ -126,7 +138,7 @@ export async function handleDeepLink(url: string) {
  * @param code Code from the OAuth flow
  * @param codeVerifier Code verifier generated at the beginning of the OAuth flow
  */
-async function getTokens(code: string, codeVerifier: string) {
+async function getAndSaveTokens(code: string, codeVerifier: string) {
   const secret = import.meta.env.MAIN_VITE_AERONAV_SECRET
   const appName = 'ToolScope'
   const appKeyNumber = '1'
@@ -174,6 +186,10 @@ async function getTokens(code: string, codeVerifier: string) {
   } catch (error) {
     throw new Error(`Failed to save token: ${error}`)
   }
-  
+
   sendToFrontend('auth:login-success');
+}
+
+async function refreshTokens() {
+
 }

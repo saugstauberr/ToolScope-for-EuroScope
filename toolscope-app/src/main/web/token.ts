@@ -17,14 +17,39 @@ export function readUserData() {
 }
 
 
-export async function saveToken(tokens: object) {
+export async function saveToken(tokens: any) {
     if (!await safeStorage.isAsyncEncryptionAvailable()) {
         throw new Error('Secure storage is unavailable');
     }
 
+    const now = Date.now();
+
+    const tokenData = {
+        ...tokens,
+        created_at: now,
+        expires_at: now + (tokens.expires_in * 1000)
+    };
+
     const encrypted = await safeStorage.encryptStringAsync(
-        JSON.stringify(tokens)
+        JSON.stringify(tokenData)
     );
 
     fs.writeFileSync(USER_DATA_PATH, encrypted);
+}
+
+export async function getStoredToken() {
+    try {
+        const encrypted = fs.readFileSync(USER_DATA_PATH);
+
+        const { result } = await safeStorage.decryptStringAsync(encrypted);
+
+        return JSON.parse(result);
+    } catch (error: any) {
+        if (error.code === 'ENOENT') {
+            return null;
+        }
+
+        console.error('Error retrieving token:', error);
+        return null;
+    }
 }
