@@ -363,3 +363,4 @@ MigrationBackup/
 FodyWeavers.xsd
 toolscope-app/src-tauri/config.toml
 /toolscope-app/src-tauri/.cargo
+toolscope-app/.env.local
