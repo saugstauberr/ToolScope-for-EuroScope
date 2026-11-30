@@ -7,9 +7,10 @@
 | Functionality from V1 | ![](https://geps.dev/progress/40)     |
 | Other new features    | ![](https://geps.dev/progress/0)    |
 
-Feel free to monitor all commits in the wpf2-branch.
+Feel free to monitor all commits in the v2-electron-branch.
 
 **This version is being coded on a whole new framework for better stability, performance and more possibilities.**
+**Also it supports aero-nav.com's login feature.**
 
 ---
 
