@@ -1,55 +1,109 @@
-### This version is outdated but still usable as I'm working on a new version. See the progress below.
+# ToolScope for EuroScope
 
-### V2-Progress:
-| Category    | Progress |
-| -------- | ------- |
-| New user interface  | ![](https://geps.dev/progress/90)    |
-| Functionality from V1 | ![](https://geps.dev/progress/40)     |
-| Other new features    | ![](https://geps.dev/progress/0)    |
+> 🚧 **ToolScope V2 is currently in development!**
+>
+> The current V1 release is outdated and may no longer work as expected. Development has shifted to a completely rewritten V2, built on a new framework with improved stability, performance and additional features.
+>
+> **Want to follow the development?** Check out the [`v2-electron-branch`](https://github.com/saugstauberr/ToolScope-for-EuroScope/tree/v2-electron) and follow the commits to stay up to date.
 
-Feel free to monitor all commits in the v2-electron-branch.
+![Banner](https://i.imgur.com/z1PLoj2.png)
 
-**This version is being coded on a whole new framework for better stability, performance and more possibilities.**
-**Also it supports aero-nav.com's login feature.**
+[![Latest Release](https://img.shields.io/badge/Download-Latest%20Release-blue)](https://github.com/saugstauberr/ToolScope-for-EuroScope/releases)
+[![V2 Development](https://img.shields.io/badge/Development-V2-orange)](https://github.com/saugstauberr/ToolScope-for-EuroScope/tree/v2-electron)
+[![Original Idea](https://img.shields.io/badge/Inspired%20by-Original%20Thread-grey)](https://board.vatsim-germany.org/threads/tool-powershell-script-fuer-airac-update-mit-erhaltung-eigener-einstellungen.69729/page-2)
+[![VATSIM Germany](https://img.shields.io/badge/VATSIM-Germany-blue)](https://vatsim-germany.org/)
+[![Manual AIRAC Download](https://img.shields.io/badge/Manual-AIRAC%20Download-purple)](http://files.aero-nav.com/EDXX)
+[![Donate](https://img.shields.io/badge/Buy%20me%20a-Coffee-FFDD00?style=plastic&logo=buymeacoffee&logoColor=white)](https://www.buymeacoffee.com/saugstauber)
 
 ---
 
-![Banner](https://i.imgur.com/Itmo2Vl.png)
-### Welcome to ToolScope! :wave:
-
-[![Download](https://img.shields.io/badge/Latest-Download-blue)](https://github.com/saugstauberr/ToolScope-for-EuroScope/releases)
-[![Where I've got this idea from](https://img.shields.io/badge/-Go_to_original_idea-grey)](https://board.vatsim-germany.org/threads/tool-powershell-script-fuer-airac-update-mit-erhaltung-eigener-einstellungen.69729/page-2)
- [![VATSIM Germany Website](https://img.shields.io/badge/Go_to-VATSIM_Germany-blue)](https://vatsim-germany.org/)
- [![Manual AIRAC download](https://img.shields.io/badge/Update_AIRAC-manually-purple)](http://files.aero-nav.com/EDXX)
-[![Donate](https://img.shields.io/badge/Send-A%20Coffee-FFDD00?style=plastic&logo=buymeacoffee&logoColor=white)](https://www.buymeacoffee.com/saugstauber)
-![Main Menu](https://i.ibb.co/Swmcnwh/Screenshot-2023-06-26-044943.png)
-![AIRAC Manager](https://i.ibb.co/zfqbY3G/Screenshot-2023-06-26-044936.png)
-![Settings Menu](https://i.ibb.co/WD24zK6/Screenshot-2023-06-26-045014.png)
-
 ## What is ToolScope?
-ToolScope is a tool which allows you to update your EuroScope AIRAC or even just install a AIRAC package for a new sector without having to type your credentials and your hoppie code ever again! 
-And the best thing: **It's super easy to use!** 👌
 
-- ⚙️ install a new AIRAC or update an existing one
-- 🌐 automatic update detector: never check for updates yourself again
-- 📃 AIRAC Manager (update, manage all installed packages or uninstall them)
-- 🔄️ automatic file download and extraction
-- ⌨️ never type in your credentials and hoppie code again manually
-- ⬇️ drop-down menu for selecting your favourite package
-- ♾️ automatic program updates for new releases
-- 🚩 international support for all countries
-- 💻 custom PowerShell code with custom editor
-- 📲 keep your old EuroScope settings after update
+ToolScope is a utility designed to simplify the installation and management of AIRAC packages for [EuroScope](https://www.euroscope.hu/).
 
-## How do I use it?
-First you have to download the .exe-File from the releases tab. After that just run the file, change the settings as you need them and browse through the regions and packages. When you've found your package, just select it and click **Update AIRAC**.
-Wait one moment and you're ready to go! 🥳
+Instead of manually downloading files, entering your credentials and configuring everything yourself, ToolScope takes care of the process for you.
+
+The original V1 was designed to make AIRAC updates as simple and convenient as possible.
+
+### Features (V1)
+
+- ⚙️ Install new AIRAC packages or update existing ones
+- 🌐 Automatic update detection
+- 📋 AIRAC Manager to update, manage and uninstall installed packages
+- 🔄 Automatic downloading and extraction of AIRAC packages
+- 🔐 Save your credentials and Hoppie codes for future updates
+- ⬇️ Easily select your preferred region and package
+- 🔁 Automatic application updates
+- 🌍 Support for international regions and packages
+- 💻 Custom PowerShell scripts with an integrated editor
+- 💾 Preserve your existing EuroScope settings during updates
+
+> **Please note:** These features describe the original V1 release. Due to changes in external services and dependencies, some or all functionality may no longer work reliably.
+
+---
+
+## What's next? – ToolScope V2
+
+V2 is not just another update. It's a complete rewrite of ToolScope using a new framework and architecture.
+
+The goal is to create a more stable, performant and maintainable application while opening the door for features that were not possible or practical in V1.
+
+### What's coming with V2?
+
+- 🏗️ Completely rewritten application architecture
+- ⚡ Improved performance and stability
+- 🔑 Integration with [aero-nav.com](https://aero-nav.com/) login functionality
+- 🚀 A foundation for new features and improvements
+- 🔧 Easier maintenance and future development
+
+V2 is currently under active development. There is no confirmed release date yet.
+
+### Follow the development
+
+You can follow the progress directly on GitHub:
+
+**[View the V2 development branch](https://github.com/saugstauberr/ToolScope-for-EuroScope/tree/v2-electron)**
+
+Feel free to explore the commits, follow the development or contribute ideas and feedback!
+
+---
+
+## How did it start?
+
+ToolScope was originally inspired by a PowerShell script shared on the VATSIM Germany forum.
+
+The idea was to turn a manual AIRAC update process into a simple application that anyone could use without having to deal with scripts or repetitive configuration.
+
+[Read the original discussion on VATSIM Germany](https://board.vatsim-germany.org/threads/tool-powershell-script-fuer-airac-update-mit-erhaltung-eigener-einstellungen.69729/page-2)
+
+---
 
 ## Can you see my credentials?
-No, absolutely not. That's the reason why I've published the code on GitHub. This program only needs your internet connection for the Autoupdater and AIRAC downloader. Of course you're free to compile it yourself! If you have any question regarding any topic feel free to contact me here: **Saugstauber#2252**
 
-## Oh wait, there's something wrong with it!
-Issues and bugs can happen. Please report them in the [**Issues**](https://github.com/saugstauberr/ToolScope-for-EuroScope/issues) tab. Thank you very much! 😊
+ToolScope was designed with privacy in mind.
 
-## Incoming features
-- Launcher
+The original V1 source code is publicly available on GitHub, allowing everyone to inspect the implementation or compile the application themselves.
+
+ToolScope requires an internet connection for downloading AIRAC packages and checking for application updates.
+
+For details about how credentials are handled, please refer to the source code.
+
+---
+
+## Something not working?
+
+Since V1 is outdated and no longer actively maintained, bugs and compatibility issues are to be expected.
+
+If you encounter problems, you can still report them in the [**Issues**](https://github.com/saugstauberr/ToolScope-for-EuroScope/issues) section.
+
+Feedback, suggestions and ideas for V2 are also very welcome!
+
+---
+
+## Support the project ❤️
+
+If you like the idea behind ToolScope and want to support its continued development, consider buying me a coffee!
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Support%20ToolScope-Buy%20me%20a%20Coffee-FFDD00?style=plastic&logo=buymeacoffee&logoColor=white)](https://www.buymeacoffee.com/saugstauber)
+
+Thank you for your support!
