@@ -1,8 +1,10 @@
-import { app, BrowserWindow, ipcMain } from 'electron'
+import { app, BrowserWindow } from 'electron'
 import { resolve } from 'path'
-import { handleDeepLink, startLogin } from './auth'
+import { handleDeepLink } from './web/auth'
 
-export function initializeAuth(): boolean {
+export function initializeDeepLink(): boolean {
+
+  // Single Instance Lock
   const gotTheLock = app.requestSingleInstanceLock()
 
   if (!gotTheLock) {
@@ -10,7 +12,7 @@ export function initializeAuth(): boolean {
     return false
   }
 
-  // Protocol registrieren
+  // Protocol Registration
   if (process.defaultApp) {
     app.setAsDefaultProtocolClient(
       'toolscope',
@@ -21,7 +23,7 @@ export function initializeAuth(): boolean {
     app.setAsDefaultProtocolClient('toolscope')
   }
 
-  // Zweite Instanz / Deep Link
+  // Windows: Second Instance
   app.on('second-instance', (_event, commandLine) => {
     const url = commandLine.find(arg =>
       arg.startsWith('toolscope://')
@@ -38,21 +40,7 @@ export function initializeAuth(): boolean {
     }
   })
 
-  // macOS Deep Links
-  app.on('open-url', (event, url) => {
-    event.preventDefault()
-    handleDeepLink(url)
-  })
-
-  // Login IPC
-  ipcMain.handle('start-login', async () => {
-    return await startLogin()
-  })
-
-  return true
-}
-
-export function handleStartupDeepLink(): void {
+  // Initial Deep Link (Windows/Linux)
   if (process.platform !== 'darwin') {
     const url = process.argv.find(arg =>
       arg.startsWith('toolscope://')
@@ -60,4 +48,12 @@ export function handleStartupDeepLink(): void {
 
     if (url) handleDeepLink(url)
   }
+
+  // macOS: Deep Link
+  app.on('open-url', (event, url) => {
+    event.preventDefault()
+    handleDeepLink(url)
+  })
+
+  return true
 }

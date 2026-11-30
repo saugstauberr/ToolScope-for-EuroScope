@@ -2,29 +2,22 @@
 import { onMounted, onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
 
+const router = useRouter();
 const message = ref("");
-let unlisten: (() => void) | undefined;
+let unsubscribe: (() => void) | undefined = undefined;
 
 onMounted(async () => {
-
+  unsubscribe = window.api.auth.onLoginSuccess(() => {
+    router.push("/home");
+  });
 });
 
-onUnmounted(() => unlisten?.());
+onUnmounted(() => {
+  unsubscribe?.();
+});
 
 async function login() {
-  message.value = '';
-
-  try {
-    const result = await window.electron.ipcRenderer.invoke('start-login');
-
-    if (result.success) {
-      message.value = 'Login erfolgreich!';
-    } else {
-      message.value = 'Error: ' + (result.error ?? 'Unbekannter Fehler');
-    }
-  } catch (e) {
-    message.value = 'Error: ' + e;
-  }
+  window.electron.ipcRenderer.invoke('start-login');
 }
 
 function help() {

@@ -1,5 +1,7 @@
 import { randomBytes, createHash, createHmac } from 'crypto'
 import {shell, app} from 'electron'
+import { saveToken } from './token';
+import { sendToFrontend } from '../ipc';
 
 interface LoginResult {
     success: boolean;
@@ -11,49 +13,6 @@ let pendingLogin: {
     code_verifier: string;
     client_state: string;
 } | null = null;
-
-export async function handleDeepLink(url: string): Promise<LoginResult> {
-    try {
-        const callback = new URL(url);
-
-        if (callback.protocol !== 'toolscope:' ||
-            callback.hostname !== 'callback') {
-            throw new Error('Invalid callback URL');
-        }
-
-        const code = callback.searchParams.get('code');
-        const state = callback.searchParams.get('client_state')
-            ?? callback.searchParams.get('state');
-
-        if (!pendingLogin) {
-            throw new Error('No login attempt pending');
-        }
-
-        if (!state || state !== pendingLogin.client_state) {
-            throw new Error('Invalid OAuth state');
-        }
-
-        if (!code) {
-            throw new Error('Authorization code missing');
-        }
-
-        const code_verifier = pendingLogin.code_verifier;
-
-        // TODO: Exchange code + code_verifier for access token
-
-        pendingLogin = null;
-
-        return { success: true };
-
-    } catch (error) {
-        pendingLogin = null;
-
-        return {
-            success: false,
-            error: error instanceof Error ? error.message : String(error)
-        };
-    }
-}
 
 /**
  * Generate a code_verifier and client_state as well as a code challence for the server.
@@ -79,7 +38,7 @@ export function generateOAuthCredentials() {
  * Starts the login sequence with aero-nav.com
  * @returns Login successful or error message
  */
-export async function startLogin(): Promise<LoginResult> {
+export async function startLogin() {
     const secret = import.meta.env.MAIN_VITE_AERONAV_SECRET;
     const appName = 'ToolScope';
     const appKeyNumber = '1';
@@ -115,6 +74,106 @@ export async function startLogin(): Promise<LoginResult> {
         + '&x_app_timestamp=' + timestamp
         + '&x_app_signature=' + signature;
 
+
+    // Open the URL in the default browser, then wait for the callback to be handled in handleDeepLink()
     await shell.openExternal(finalUrl);
-    return { success: true };
+}
+
+/**
+ * Handles the deep link callback from the OAuth flow
+ * @param url The deep link URL/data received from the OAuth flow
+ */
+export async function handleDeepLink(url: string) {
+  try {
+    const callback = new URL(url)
+
+    if (
+      callback.protocol !== 'toolscope:' ||
+      callback.hostname !== 'callback'
+    ) {
+      throw new Error('Invalid callback URL')
+    }
+
+    const code = callback.searchParams.get('code')
+    const state = callback.searchParams.get('client_state')
+      ?? callback.searchParams.get('state')
+
+    if (!pendingLogin) {
+      throw new Error('No login attempt pending')
+    }
+
+    if (!state || state !== pendingLogin.client_state) {
+      throw new Error('Invalid OAuth state')
+    }
+
+    if (!code) {
+      throw new Error('Authorization code missing')
+    }
+
+
+    // If everything is okay, we can now exchange the code for an access token
+    await getTokens(code, pendingLogin.code_verifier);
+    pendingLogin = null
+
+  } catch (error) {
+    pendingLogin = null
+    throw new Error(`Token request failed: HTTP ${error}`)
+  }
+}
+
+/**
+ * Gets the access token from the server using the authorization code and code verifier
+ * @param code Code from the OAuth flow
+ * @param codeVerifier Code verifier generated at the beginning of the OAuth flow
+ */
+async function getTokens(code: string, codeVerifier: string) {
+  const secret = import.meta.env.MAIN_VITE_AERONAV_SECRET
+  const appName = 'ToolScope'
+  const appKeyNumber = '1'
+  const appVersion = '1.0.0'
+
+  const timestamp = Math.floor(Date.now() / 1000).toString()
+  const requestUri = '/pkce_db.php'
+
+  const requestBody = new URLSearchParams({
+    grant_type: 'authorization_code',
+    code,
+    code_verifier: codeVerifier
+  }).toString()
+
+  const payloadToSign = timestamp + requestUri + requestBody
+
+  const signature = createHmac('sha256', secret)
+    .update(payloadToSign)
+    .digest('hex')
+
+  const response = await fetch(
+    'https://users.aero-nav.com' + requestUri,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'X-App-Name': appName,
+        'X-App-Key-Number': appKeyNumber,
+        'X-App-Version': appVersion,
+        'X-App-Timestamp': timestamp,
+        'X-App-Signature': signature
+      },
+      body: requestBody
+    }
+  )
+
+  if (!response.ok) {
+    throw new Error(`Token request failed: HTTP ${response.status}`)
+  }
+
+  // Save the tokens-response to safe local storage for later use
+
+  try {
+    await saveToken(await response.json());
+  } catch (error) {
+    throw new Error(`Failed to save token: ${error}`)
+  }
+  
+  sendToFrontend('auth:login-success');
 }

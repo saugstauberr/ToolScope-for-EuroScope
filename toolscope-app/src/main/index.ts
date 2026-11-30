@@ -1,8 +1,9 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
-import { join, resolve } from 'path'
+import { app, shell, BrowserWindow } from 'electron'
+import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
-import { startLogin, handleDeepLink } from './web/auth'
+import { initializeIPC } from './ipc'
+import { initializeDeepLink } from './deeplink'
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
@@ -42,41 +43,8 @@ function createWindow(): void {
 
 
 // Deep Link
-const gotTheLock = app.requestSingleInstanceLock()
-
-if (!gotTheLock) {
+if (!initializeDeepLink()) {
   app.quit()
-} else {
-
-  // Protocol registration
-  if (process.defaultApp) {
-    app.setAsDefaultProtocolClient(
-      'toolscope',
-      process.execPath,
-      [resolve(process.argv[1])]
-    )
-  } else {
-    app.setAsDefaultProtocolClient('toolscope')
-  }
-
-  // Handle second instance (Windows)
-  app.on('second-instance', (_event, commandLine) => {
-    const url = commandLine.find(arg =>
-      arg.startsWith('toolscope://')
-    )
-
-    if (url) {
-      handleDeepLink(url)
-    }
-
-    const win = BrowserWindow.getAllWindows()[0]
-
-    if (win) {
-      if (win.isMinimized()) win.restore()
-      win.show()
-      win.focus()
-    }
-  })
 }
 
 
@@ -84,56 +52,13 @@ if (!gotTheLock) {
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
-  // Deep Link integration
-  if (process.platform !== 'darwin') {
-      const url = process.argv.find(arg =>
-          arg.startsWith('toolscope://')
-      )
-
-      if (url) handleDeepLink(url)
-  }
-
-  // Set app user model id for windows
   electronApp.setAppUserModelId('com.electron')
 
-  // Default open or close DevTools by F12 in development
-  // and ignore CommandOrControl + R in production.
-  // see https://github.com/alex8088/electron-toolkit/tree/master/packages/utils
   app.on('browser-window-created', (_, window) => {
     optimizer.watchWindowShortcuts(window)
   })
 
-
-  // Custom title bar functions
-
-  ipcMain.on('window-minimize', (event) => {
-    const window = BrowserWindow.fromWebContents(event.sender);
-    window?.minimize();
-  })
-
-  ipcMain.on('window-maximize', (event) => {
-    const win = BrowserWindow.fromWebContents(event.sender);
-
-    if (win) {
-        if (win.isMaximized()) {
-            win.unmaximize();
-        } else {
-            win.maximize();
-        }
-    }
-  });
-
-  ipcMain.on('window-close', (event) => {
-      const win = BrowserWindow.fromWebContents(event.sender);
-      win?.close();
-  });
-
-  ipcMain.handle('start-login', async () => {
-    const result = await startLogin();
-    return result;
-  });
-
-
+  initializeIPC();
 
   createWindow()
 
@@ -141,12 +66,6 @@ app.whenReady().then(() => {
     // On macOS it's common to re-create a window in the app when the
     // dock icon is clicked and there are no other windows open.
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
-  })
-
-  // MacOS deeplink integration
-  app.on('open-url', (event, url) => {
-    event.preventDefault()
-    handleDeepLink(url)
   })
 })
 
