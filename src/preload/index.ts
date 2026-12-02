@@ -5,7 +5,7 @@ import { electronAPI } from '@electron-toolkit/preload'
 const api = {
   auth: {
     onLoginSuccess: (callback: () => void) => {
-      const listener = () => callback()
+      const listener = (): void => callback()
 
       ipcRenderer.on('auth:login-success', listener)
 

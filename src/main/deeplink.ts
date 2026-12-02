@@ -3,7 +3,6 @@ import { resolve } from 'path'
 import { handleDeepLink } from './web/auth'
 
 export function initializeDeepLink(): boolean {
-
   // Single Instance Lock
   const gotTheLock = app.requestSingleInstanceLock()
 
@@ -14,20 +13,14 @@ export function initializeDeepLink(): boolean {
 
   // Protocol Registration
   if (process.defaultApp) {
-    app.setAsDefaultProtocolClient(
-      'toolscope',
-      process.execPath,
-      [resolve(process.argv[1])]
-    )
+    app.setAsDefaultProtocolClient('toolscope', process.execPath, [resolve(process.argv[1])])
   } else {
     app.setAsDefaultProtocolClient('toolscope')
   }
 
   // Windows: Second Instance
   app.on('second-instance', (_event, commandLine) => {
-    const url = commandLine.find(arg =>
-      arg.startsWith('toolscope://')
-    )
+    const url = commandLine.find((arg) => arg.startsWith('toolscope://'))
 
     if (url) handleDeepLink(url)
 
@@ -42,9 +35,7 @@ export function initializeDeepLink(): boolean {
 
   // Initial Deep Link (Windows/Linux)
   if (process.platform !== 'darwin') {
-    const url = process.argv.find(arg =>
-      arg.startsWith('toolscope://')
-    )
+    const url = process.argv.find((arg) => arg.startsWith('toolscope://'))
 
     if (url) handleDeepLink(url)
   }

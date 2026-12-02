@@ -1,6 +1,5 @@
 import { ElectronAPI } from '@electron-toolkit/preload'
 
-
 interface API {
   auth: {
     onLoginSuccess: (callback: () => void) => () => void
