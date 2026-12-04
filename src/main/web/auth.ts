@@ -41,11 +41,11 @@ export async function startLogin() {
   const tokenData = await getStoredToken()
 
   if (!tokenData || Date.now() >= tokenData.expires_at) {
-    getCodeAwaitCallback()
+    getCodeAndAwaitCallback()
   }
 }
 
-async function getCodeAwaitCallback() {
+async function getCodeAndAwaitCallback() {
   const secret = import.meta.env.MAIN_VITE_AERONAV_SECRET
   const appName = 'ToolScope'
   const appKeyNumber = '1'
