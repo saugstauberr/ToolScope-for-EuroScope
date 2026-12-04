@@ -12,9 +12,8 @@ export function initializeIPC(): void {
     await start()
   })
 
-  ipcMain.handle('request-developer-info', async () => {
-    const savedToken = await getStoredToken()
-    return savedToken
+  ipcMain.handle('request-saved-token', async () => {
+    return await getStoredToken()
   })
 }
 

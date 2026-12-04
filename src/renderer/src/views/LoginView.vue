@@ -7,6 +7,11 @@ const message = ref('')
 let unsubscribe: (() => void) | undefined = undefined
 
 onMounted(async () => {
+  const savedToken = await window.electron.ipcRenderer.invoke('request-saved-token')
+  if (savedToken) {
+    document.getElementById('login-button')?.setAttribute('visible', 'false') // TODO: Disable login button when trying to refresh token or log in
+    window.electron.ipcRenderer.invoke('start-login')
+  }
   unsubscribe = window.api.auth.onLoginSuccess(() => {
     router.push('/home')
   })
@@ -37,7 +42,7 @@ function help(): void {
     </p>
     <p class="note">{{ message }}</p>
     <div class="buttons">
-      <a class="button primary" @click="login">Login via VATSIM/Navigraph</a>
+      <a id="login-button" class="button primary" @click="login">Login via VATSIM/Navigraph</a>
       <a class="button secondary" @click="help">Get help</a>
     </div>
     <p class="underline">

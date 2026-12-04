@@ -11,7 +11,7 @@ const developerInfo = ref('')
 // For debugging purposes
 async function requestDeveloperInfo(): Promise<void> {
   console.log('Requesting developer info...')
-  const result = await window.electron.ipcRenderer.invoke('request-developer-info')
+  const result = await window.electron.ipcRenderer.invoke('request-saved-token')
   developerInfo.value = result || 'No developer info available'
 
   setTimeout(() => {
@@ -29,11 +29,7 @@ onMounted(async () => {
     <header class="titlebar">
       <div></div>
       <p class="title">ToolScope</p>
-      <div class="box">
-        <!--<div class="minimize" @click="minimizeWindow"></div>
-        <div class="maximize" @click="maximizeWindow"></div>
-        <div class="close" @click="closeWindow"></div>-->
-      </div>
+      <div></div>
     </header>
 
     <main class="content">
