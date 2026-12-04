@@ -2,31 +2,31 @@ import { safeStorage } from 'electron'
 import { app } from 'electron'
 import path from 'path'
 import fs from 'fs'
+import { StoredToken, UserToken } from '../interfaces/token.interface'
 
 const USER_DATA_PATH = path.join(app.getPath('userData'), 'auth.json')
 
-export function readUserData() {
+export function readUserData(): void | null {
   try {
     const data = fs.readFileSync(USER_DATA_PATH, 'utf-8')
     return JSON.parse(data)
   } catch (error) {
     console.log('Error retrieving user data', error)
-    // you may want to propagate the error, up to you
     return null
   }
 }
 
-export async function saveToken(tokens: any) {
+export async function saveToken(token: UserToken): Promise<void> {
   if (!(await safeStorage.isAsyncEncryptionAvailable())) {
     throw new Error('Secure storage is unavailable')
   }
 
   const now = Date.now()
 
-  const tokenData = {
-    ...tokens,
+  const tokenData: StoredToken = {
+    ...token,
     created_at: now,
-    expires_at: now + tokens.expires_in * 1000
+    expires_at: now + token.expires_in * 1000
   }
 
   const encrypted = await safeStorage.encryptStringAsync(JSON.stringify(tokenData))
@@ -34,19 +34,29 @@ export async function saveToken(tokens: any) {
   fs.writeFileSync(USER_DATA_PATH, encrypted)
 }
 
-export async function getStoredToken() {
+export async function getStoredToken(): Promise<StoredToken | null> {
   try {
     const encrypted = fs.readFileSync(USER_DATA_PATH)
 
     const { result } = await safeStorage.decryptStringAsync(encrypted)
 
-    return JSON.parse(result)
-  } catch (error: any) {
-    if (error.code === 'ENOENT') {
+    return JSON.parse(result) as StoredToken
+  } catch (error: unknown) {
+    if (error instanceof Error && (error as NodeJS.ErrnoException).code === 'ENOENT') {
       return null
     }
 
     console.error('Error retrieving token:', error)
     return null
+  }
+}
+
+export async function clearStoredToken(): Promise<void> {
+  try {
+    fs.rmSync(USER_DATA_PATH, { recursive: false, force: true })
+  } catch (error: unknown) {
+    if (error instanceof Error && (error as NodeJS.ErrnoException).code === 'ENOENT') {
+      return
+    }
   }
 }

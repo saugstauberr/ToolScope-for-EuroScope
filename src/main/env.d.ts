@@ -6,7 +6,7 @@ interface ViteTypeOptions {
 
 interface ImportMetaEnv {
   readonly MAIN_VITE_AERONAV_SECRET: string
-  // more env variables...
+  readonly MAIN_VITE_AERONAV_KEY_NUMBER: string
 }
 
 interface ImportMeta {

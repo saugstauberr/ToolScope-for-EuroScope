@@ -1,6 +1,6 @@
 import { app, BrowserWindow } from 'electron'
 import { resolve } from 'path'
-import { handleDeepLink } from './web/auth'
+import { handleDeepLink } from './auth/auth'
 
 export function initializeDeepLink(): boolean {
   // Single Instance Lock
