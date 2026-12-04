@@ -1,23 +1,23 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import packageJson from '../../../package.json'
 
 const version = packageJson.version
 const router = useRouter()
+const developerInfo = ref('')
 
-/*function minimizeWindow(): void {
-  window.electron.ipcRenderer.send('window-minimize')
+// For debugging purposes
+async function requestDeveloperInfo(): Promise<void> {
+  console.log('Requesting developer info...')
+  const result = await window.electron.ipcRenderer.invoke('request-developer-info')
+  developerInfo.value = result || 'No developer info available'
+
+  setTimeout(() => {
+    developerInfo.value = ''
+  }, 10000)
 }
-
-function maximizeWindow(): void {
-  window.electron.ipcRenderer.send('window-maximize')
-}
-
-function closeWindow(): void {
-  window.electron.ipcRenderer.send('window-close')
-}*/
 
 onMounted(async () => {
   router.replace('/login')
@@ -54,7 +54,11 @@ onMounted(async () => {
           <line x1="12" y1="11" x2="12" y2="17" />
           <circle cx="12" cy="7.5" r="0.5" fill="currentColor" />
         </svg>
-        <span class="tooltip">ToolScope v{{ version }}</span>
+        <span class="tooltip" @click="requestDeveloperInfo"
+          >ToolScope v{{ version }}<br /><span class="developer-info">{{
+            developerInfo
+          }}</span></span
+        >
       </div>
     </footer>
   </div>
@@ -189,12 +193,39 @@ footer {
   background: var(--bg-elevated, #2a2a2a);
   color: var(--text, #e6e6e6);
   opacity: 0;
-  pointer-events: none;
   transition: opacity 0.15s ease;
+  overflow: hidden;
+  max-width: 800px;
+  pointer-events: none;
+
+  .developer-info {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.7rem;
+    color: var(--text-muted, #aaaaaa);
+    text-wrap: wrap;
+  }
 }
 
 .info:hover .tooltip,
 .info:focus-visible .tooltip {
   opacity: 1;
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 8px;
+}
+
+.info:hover .tooltip,
+.info:focus-visible .tooltip,
+.info:focus-within .tooltip {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
 }
 </style>

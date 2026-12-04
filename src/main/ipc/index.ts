@@ -1,25 +1,31 @@
 import { BrowserWindow, ipcMain } from 'electron'
 import { start } from '../auth/auth'
+import { getStoredToken } from '../auth/userToken'
 
 /**
  * All IPC functions to communicate from backend to frontend
  */
-export function initializeIPC() {
+export function initializeIPC(): void {
   titleBarIPC()
 
   ipcMain.handle('start-login', async () => {
     await start()
   })
+
+  ipcMain.handle('request-developer-info', async () => {
+    const savedToken = await getStoredToken()
+    return savedToken
+  })
 }
 
-export function sendToFrontend(channel: string, ...args: any[]) {
+export function sendToFrontend(channel: string, ...args: unknown[]): void {
   const windows = BrowserWindow.getAllWindows()
   windows.forEach((window) => {
     window.webContents.send(channel, ...args)
   })
 }
 
-function titleBarIPC() {
+function titleBarIPC(): void {
   ipcMain.on('window-minimize', (event) => {
     const window = BrowserWindow.fromWebContents(event.sender)
     window?.minimize()
