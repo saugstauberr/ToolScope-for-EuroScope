@@ -4,25 +4,36 @@ import { useRouter } from 'vue-router'
 
 const router = useRouter()
 const message = ref('')
+const isLoggingIn = ref(false)
 let unsubscribe: (() => void) | undefined = undefined
 
 onMounted(async () => {
-  const savedToken = await window.electron.ipcRenderer.invoke('request-saved-token')
-  if (savedToken) {
-    document.getElementById('login-button')?.setAttribute('visible', 'false') // TODO: Disable login button when trying to refresh token or log in
-    window.electron.ipcRenderer.invoke('start-login')
-  }
   unsubscribe = window.api.auth.onLoginSuccess(() => {
     router.push('/home')
   })
+
+  const savedToken = await window.electron.ipcRenderer.invoke('request-saved-token')
+  if (savedToken) {
+    isLoggingIn.value = true
+    await window.electron.ipcRenderer.invoke('start-login')
+  }
 })
 
 onUnmounted(() => {
   unsubscribe?.()
 })
 
+function reset(): void {
+  window.electron.ipcRenderer.invoke('reset-login')
+  message.value = 'Login reset. Please try again.'
+  isLoggingIn.value = false
+}
+
 async function login(): Promise<void> {
-  window.electron.ipcRenderer.invoke('start-login')
+  if (isLoggingIn.value) return
+
+  isLoggingIn.value = true
+  await window.electron.ipcRenderer.invoke('start-login')
 }
 
 function help(): void {
@@ -42,11 +53,22 @@ function help(): void {
     </p>
     <p class="note">{{ message }}</p>
     <div class="buttons">
-      <a id="login-button" class="button primary" @click="login">Login via VATSIM/Navigraph</a>
+      <a
+        id="login-button"
+        class="button primary"
+        :aria-disabled="isLoggingIn"
+        :class="{ disabled: isLoggingIn }"
+        @click="login"
+      >
+        {{ isLoggingIn ? 'Logging in...' : 'Login via VATSIM/Navigraph' }}
+      </a>
       <a class="button secondary" @click="help">Get help</a>
     </div>
     <p class="underline">
       Note: You don't need a paid Navigraph subscription to use ToolScope or aero-nav.com.
+    </p>
+    <p class="underline" @click="reset">
+      Something went wrong and your button is disabled? Click here to reset!
     </p>
   </div>
 </template>

@@ -44,9 +44,9 @@ export async function start(): Promise<void> {
   const tokenData: StoredToken | null = await getStoredToken()
 
   if (!tokenData) {
-    // If no token found
     console.log('No stored token found, starting login process...')
     await getCodeAndAwaitCallback()
+    return
   }
 
   console.log('Stored token found, refreshing token...')
@@ -132,6 +132,7 @@ export async function handleDeepLink(url: string): Promise<void> {
     console.log('Authorization code received, exchanging for access token...')
     await getAndSaveToken(code, pendingLogin.code_verifier)
     pendingLogin = null
+    sendToFrontend('auth:login-success')
   } catch (error) {
     pendingLogin = null
     throw new Error(`Token request failed: HTTP ${error}`, { cause: error })
@@ -184,7 +185,7 @@ async function getAndSaveToken(code: string, codeVerifier: string): Promise<void
   try {
     const tokenData: UserToken = await response.json()
     console.log('Access token received, saving to local storage...')
-    saveToken(tokenData)
+    await saveToken(tokenData)
   } catch (error) {
     throw new Error(`Failed to save token: ${error}`, { cause: error })
   }

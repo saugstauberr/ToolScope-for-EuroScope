@@ -89,4 +89,10 @@ div {
         transform: scale(0.98);
         transition: all 0.3s ease;
     }
+
+    &.disabled {
+        pointer-events: none;
+        opacity: 0.6;
+        cursor: wait;
+    }
 }

@@ -1,6 +1,6 @@
 import { BrowserWindow, ipcMain } from 'electron'
 import { start } from '../auth/auth'
-import { getStoredToken } from '../auth/userToken'
+import * as token from '../auth/userToken'
 
 /**
  * All IPC functions to communicate from backend to frontend
@@ -12,8 +12,12 @@ export function initializeIPC(): void {
     await start()
   })
 
+  ipcMain.handle('reset-login', async () => {
+    await token.clearStoredToken()
+  })
+
   ipcMain.handle('request-saved-token', async () => {
-    return await getStoredToken()
+    return await token.getStoredToken()
   })
 }
 

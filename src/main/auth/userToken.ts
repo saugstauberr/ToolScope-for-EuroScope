@@ -54,6 +54,7 @@ export async function getStoredToken(): Promise<StoredToken | null> {
 export async function clearStoredToken(): Promise<void> {
   try {
     fs.rmSync(USER_DATA_PATH, { recursive: false, force: true })
+    console.log('Token cleared successfully.')
   } catch (error: unknown) {
     if (error instanceof Error && (error as NodeJS.ErrnoException).code === 'ENOENT') {
       return
