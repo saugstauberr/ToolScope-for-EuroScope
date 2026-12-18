@@ -73,7 +73,7 @@ onMounted(async () => {
   overflow: auto;
   overflow-x: hidden;
   overflow-y: hidden;
-  margin: 0rem 0.5rem;
+  margin: 0rem 3rem;
 }
 
 .titlebar {

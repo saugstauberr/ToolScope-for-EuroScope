@@ -53,16 +53,15 @@ function help(): void {
     </p>
     <p class="note">{{ message }}</p>
     <div class="buttons">
-      <a
+      <button
         id="login-button"
-        class="button primary"
         :aria-disabled="isLoggingIn"
         :class="{ disabled: isLoggingIn }"
         @click="login"
       >
         {{ isLoggingIn ? 'Logging in...' : 'Login via VATSIM/Navigraph' }}
-      </a>
-      <a class="button secondary" @click="help">Get help</a>
+      </button>
+      <button class="secondary" @click="help">Get help</button>
     </div>
     <p class="underline">
       Note: You don't need a paid Navigraph subscription to use ToolScope or aero-nav.com.
